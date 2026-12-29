@@ -38,6 +38,11 @@ const NumberChecker = lazy(() => import('./pages/NumberChecker').then(m => ({ de
 const Infrastructure = lazy(() => import('./pages/Infrastructure').then(m => ({ default: m.Infrastructure })));
 const Plugins = lazy(() => import('./pages/Plugins'));
 const SetupGuide = lazy(() => import('./pages/SetupGuide').then(m => ({ default: m.SetupGuide })));
+const HomePage = lazy(() => import('./pages/PublicPages').then(m => ({ default: m.HomePage })));
+const FeaturesPage = lazy(() => import('./pages/PublicPages').then(m => ({ default: m.FeaturesPage })));
+const AboutPage = lazy(() => import('./pages/PublicPages').then(m => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./pages/PublicPages').then(m => ({ default: m.ContactPage })));
+const SiteSettings = lazy(() => import('./pages/SiteSettings').then(m => ({ default: m.SiteSettings })));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -61,6 +66,7 @@ function AppContent() {
   const [isAuthenticated, setIsAuthenticated] = useState(hadSavedSession);
   const [hydratingSession, setHydratingSession] = useState(!hadSavedSession);
   const [logoutIncomplete, setLogoutIncomplete] = useState(false);
+  const [justLoggedOut, setJustLoggedOut] = useState(false);
   const authGenRef = useRef(0);
   const {
     setRole,
@@ -119,6 +125,7 @@ function AppContent() {
       setDeniedPermissions?.(nextDeniedPermissions);
       setHydratingSession(false);
       setLogoutIncomplete(false);
+      setJustLoggedOut(false);
       setIsAuthenticated(true);
       broadcastAuthEvent({ type: 'login', apiKeyId: effectiveApiKeyId });
     },
@@ -128,6 +135,7 @@ function AppContent() {
   const handleLogout = useCallback(async () => {
     const gen = ++authGenRef.current;
     setLogoutIncomplete(false);
+    setJustLoggedOut(true);
     clearLocalSession();
     broadcastAuthEvent({ type: 'logout' });
     const result = await authApi.deleteSession();
@@ -233,17 +241,22 @@ function AppContent() {
   }
 
   if (!isAuthenticated) {
+    const showLoginByDefault = justLoggedOut || logoutIncomplete;
+    const loginElement = (
+      <Login onLogin={handleLogin} notice={logoutIncomplete ? t('login.logoutIncomplete') : undefined} />
+    );
     return (
       <BrowserRouter>
         <Suspense fallback={loadingFallback}>
           <Routes>
+            <Route path="/" element={showLoginByDefault ? loginElement : <HomePage />} />
+            <Route path="/home" element={<HomePage />} />
+            <Route path="/features" element={<FeaturesPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/setup-guide" element={<SetupGuide isAuthenticated={false} />} />
-            <Route
-              path="*"
-              element={
-                <Login onLogin={handleLogin} notice={logoutIncomplete ? t('login.logoutIncomplete') : undefined} />
-              }
-            />
+            <Route path="/login" element={loginElement} />
+            <Route path="*" element={showLoginByDefault ? loginElement : <HomePage />} />
           </Routes>
         </Suspense>
       </BrowserRouter>
@@ -282,6 +295,11 @@ function AppContent() {
         <BrowserRouter>
           <Suspense fallback={loadingFallback}>
             <Routes>
+              <Route path="/home" element={<HomePage isAuthenticated />} />
+              <Route path="/features" element={<FeaturesPage isAuthenticated />} />
+              <Route path="/about" element={<AboutPage isAuthenticated />} />
+              <Route path="/contact" element={<ContactPage isAuthenticated />} />
+              <Route path="/login" element={<Navigate to="/" replace />} />
               <Route path="/" element={<Layout onLogout={handleLogout} userRole={role} />}>
                 <Route index element={canAccessPage('/') ? <Dashboard /> : refusedPageFallback} />
                 {canAccessPage('/sessions') && <Route path="sessions" element={<Sessions />} />}
@@ -300,6 +318,7 @@ function AppContent() {
                 {role === 'admin' && !scoped && canAccessPage('/plugins') && (
                   <Route path="plugins" element={<Plugins />} />
                 )}
+                {role === 'admin' && Boolean(landingPath) && <Route path="site-settings" element={<SiteSettings />} />}
                 {Boolean(landingPath) && <Route path="setup-guide" element={<SetupGuide isAuthenticated />} />}
                 <Route path="*" element={refusedPageFallback} />
               </Route>

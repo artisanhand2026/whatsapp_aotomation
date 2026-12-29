@@ -30,6 +30,10 @@
   object-fit: contain;
 }
 
+.sg-public-intro {
+  margin-bottom: 1.5rem;
+}
+
 .sg-public-sub {
   margin: 0.2rem 0 0;
   color: var(--text-secondary);
@@ -48,7 +52,7 @@
   padding: 0.6rem 1rem;
   border-radius: 8px;
   background: var(--primary);
-  color: #0b141a;
+  color: var(--primary-fg);
   font-weight: 600;
   font-size: 0.9rem;
   transition: background-color 0.2s;

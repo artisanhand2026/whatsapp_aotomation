@@ -179,7 +179,7 @@
   padding: 0.875rem 1.5rem;
   font-size: 1rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--primary-fg);
   background: var(--primary);
   border: none;
   border-radius: var(--radius);
@@ -315,4 +315,26 @@
   border-color: var(--primary);
   color: var(--primary-text);
   background: var(--primary-soft);
+}
+
+.login-container .login-brand-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.login-container .login-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.login-container .login-home-link:hover {
+  color: var(--text-primary);
 }

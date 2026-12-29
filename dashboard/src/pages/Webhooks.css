@@ -266,7 +266,7 @@
 
 .webhooks-page .modal-body .event-tag.selected {
   background: var(--primary);
-  color: #0f172a;
+  color: var(--primary-fg);
   border-color: var(--primary);
 }
 
@@ -292,7 +292,7 @@
 [data-theme='dark'] .webhooks-page .modal-body .event-tag.selected,
 :root:not([data-theme='light']) .webhooks-page .modal-body .event-tag.selected {
   background: var(--primary);
-  color: #0f172a;
+  color: var(--primary-fg);
   border-color: var(--primary);
 }
 
@@ -476,13 +476,13 @@
 
 /* Dark mode - explicit theme */
 [data-theme='dark'] .webhooks-page .event-tag {
-  color: #4ade80;
+  color: var(--primary-text);
   background: rgba(37, 211, 102, 0.2);
   border-color: rgba(37, 211, 102, 0.35);
 }
 
 [data-theme='dark'] .webhooks-page .status-badge.active {
-  color: #4ade80;
+  color: var(--primary-text);
   background: rgba(37, 211, 102, 0.2);
 }
 
@@ -501,13 +501,13 @@
 /* Dark mode - system preference */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .webhooks-page .event-tag {
-    color: #4ade80;
+    color: var(--primary-text);
     background: rgba(37, 211, 102, 0.2);
     border-color: rgba(37, 211, 102, 0.35);
   }
 
   :root:not([data-theme='light']) .webhooks-page .status-badge.active {
-    color: #4ade80;
+    color: var(--primary-text);
     background: rgba(37, 211, 102, 0.2);
   }
 

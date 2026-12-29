@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowLeft,
   BookOpen,
   Check,
   Copy,
@@ -15,6 +14,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
+import { PublicLayout } from '../components/PublicLayout';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { API_ORIGIN } from '../services/api';
 import { copyToClipboard } from '../utils/clipboard';
@@ -675,24 +675,15 @@ docker logs --tail 30 openwa-api | grep -i redis`;
   }
 
   return (
-    <div className="sg-public-shell">
-      <header className="sg-public-header">
-        <div className="sg-public-brand">
-          <img src="/openwa_logo.webp" alt="OpenWA" className="sg-public-logo" />
-          <div>
-            <h1>Setup Guide</h1>
-            <p className="sg-public-sub">
-              Requirements, WhatsApp connection, access keys, and external platform integration
-            </p>
-          </div>
-        </div>
-        <a href="/" className="sg-back-btn">
-          <ArrowLeft size={16} />
-          <span>Back to Sign In</span>
-        </a>
-      </header>
-      <main className="sg-public-main">{body}</main>
-    </div>
+    <PublicLayout isAuthenticated={false}>
+      <div className="sg-public-intro">
+        <h1>Setup Guide</h1>
+        <p className="sg-public-sub">
+          Requirements, WhatsApp connection, access keys, and external platform integration
+        </p>
+      </div>
+      {body}
+    </PublicLayout>
   );
 }
 

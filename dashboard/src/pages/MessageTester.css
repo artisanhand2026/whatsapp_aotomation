@@ -119,7 +119,7 @@
 
 .message-tester .toggle-group button.active {
   background: var(--primary);
-  color: #0f172a;
+  color: var(--primary-fg);
 }
 
 .message-tester .send-btn {
@@ -131,7 +131,7 @@
   padding: 0.875rem 1.5rem;
   font-size: 1rem;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--primary-fg);
   background: var(--primary);
   border: none;
   border-radius: var(--radius);

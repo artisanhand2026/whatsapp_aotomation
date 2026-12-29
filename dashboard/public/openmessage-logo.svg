@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="OpenMessage Logo">
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="2.5"/>
+  <path d="M18 22C18 18.686 20.686 16 24 16H40C43.314 16 46 18.686 46 22V35C46 38.314 43.314 41 40 41H28L19.5 47.5C18.85 48 18 47.536 18 46.72V22Z" fill="#FFFFFF"/>
+  <path d="M25 25L32 30.5L39 25" stroke="#0A0A0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="25" y1="33.5" x2="34.5" y2="33.5" stroke="#0A0A0A" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

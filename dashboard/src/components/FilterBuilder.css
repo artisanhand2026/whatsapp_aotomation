@@ -225,7 +225,7 @@
 .enum-tag.selected {
   background: var(--primary);
   border-color: var(--primary);
-  color: #0f172a;
+  color: var(--primary-fg);
 }
 
 /* Chips input with autocomplete */

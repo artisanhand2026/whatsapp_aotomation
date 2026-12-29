@@ -263,7 +263,7 @@
 .logs-page .page-numbers button.active {
   background: var(--primary);
   border-color: var(--primary);
-  color: #0f172a;
+  color: var(--primary-fg);
 }
 
 /* Empty Table State */

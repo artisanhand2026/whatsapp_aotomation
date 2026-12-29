@@ -26,6 +26,7 @@ import {
   Languages,
   UserCheck,
   BookOpen,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
 import { useRole, type UserRole } from '../hooks/useRole';
@@ -62,6 +63,7 @@ const allNavItems: Array<{
   { to: '/plugins', icon: Puzzle, key: 'plugins', adminOnly: true, unscopedOnly: true },
   // Backend /audit is ADMIN-only too.
   { to: '/logs', icon: FileText, key: 'logs', adminOnly: true },
+  { to: '/site-settings', icon: SlidersHorizontal, key: 'siteSettings', adminOnly: true, fallbackLabel: 'Site Settings' },
   { to: '/setup-guide', icon: BookOpen, key: 'setupGuide', adminOnly: false, fallbackLabel: 'Setup Guide' },
 ];
 
@@ -92,12 +94,14 @@ export function Layout({ onLogout, userRole }: LayoutProps) {
   const hasAccessiblePage = allNavItems.some(
     item =>
       item.to !== '/setup-guide' &&
+      item.to !== '/site-settings' &&
       (!item.adminOnly || userRole === 'admin') &&
       (!item.unscopedOnly || !scoped) &&
       canAccessDashboardPage(item.to as DashboardPagePath, deniedPermissions),
   );
   const navItems = allNavItems.filter(item => {
     if (item.to === '/setup-guide') return hasAccessiblePage;
+    if (item.to === '/site-settings') return userRole === 'admin' && hasAccessiblePage;
     return (
       (!item.adminOnly || userRole === 'admin') &&
       (!item.unscopedOnly || !scoped) &&
@@ -263,8 +267,8 @@ export function Layout({ onLogout, userRole }: LayoutProps) {
             {isMobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
           <div className="mobile-brand">
-            <img src="/openwa_logo.webp" alt="OpenWA" className="sidebar-logo" />
-            <span className="brand-name">{t('common.appName')}</span>
+            <img src="/openmessage-logo.svg" alt="OpenMessage" className="sidebar-logo" />
+            <span className="brand-name">OpenMessage</span>
           </div>
           <div style={{ width: 40 }} />
         </header>
@@ -278,10 +282,10 @@ export function Layout({ onLogout, userRole }: LayoutProps) {
         inert={isMobile && !isMobileOpen}
       >
         <div className="sidebar-header">
-          <img src="/openwa_logo.webp" alt="OpenWA" className="sidebar-logo" />
+          <img src="/openmessage-logo.svg" alt="OpenMessage" className="sidebar-logo" />
           {!collapsed && (
             <div className="sidebar-brand">
-              <span className="brand-name">{t('common.appName')}</span>
+              <span className="brand-name">OpenMessage</span>
               <span className="brand-version">v{version}</span>
               {update && (
                 <a
