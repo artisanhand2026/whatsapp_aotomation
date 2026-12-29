@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Eye, EyeOff, Languages } from 'lucide-react';
+import { Eye, EyeOff, Languages, BookOpen } from 'lucide-react';
 import { GithubIcon } from '../components/GithubIcon';
 import { CustomSelect } from '../components/CustomSelect';
 import { languageOptions, resolveSupportedLanguage, type SupportedLanguage } from '../i18n';
@@ -157,6 +157,13 @@ export function Login({ onLogin, notice }: LoginProps) {
             {isLoading ? t('login.connecting') : t('login.connect')}
           </button>
         </form>
+
+        <div className="login-setup-guide">
+          <a href="/setup-guide" className="login-setup-guide-link">
+            <BookOpen size={16} />
+            <span>Setup Guide &amp; Requirements</span>
+          </a>
+        </div>
 
         <p className="login-help">
           {t('login.help')}{' '}

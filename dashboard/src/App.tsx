@@ -37,6 +37,7 @@ const MessageTester = lazy(() => import('./pages/MessageTester').then(m => ({ de
 const NumberChecker = lazy(() => import('./pages/NumberChecker').then(m => ({ default: m.NumberChecker })));
 const Infrastructure = lazy(() => import('./pages/Infrastructure').then(m => ({ default: m.Infrastructure })));
 const Plugins = lazy(() => import('./pages/Plugins'));
+const SetupGuide = lazy(() => import('./pages/SetupGuide').then(m => ({ default: m.SetupGuide })));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -233,9 +234,19 @@ function AppContent() {
 
   if (!isAuthenticated) {
     return (
-      <Suspense fallback={loadingFallback}>
-        <Login onLogin={handleLogin} notice={logoutIncomplete ? t('login.logoutIncomplete') : undefined} />
-      </Suspense>
+      <BrowserRouter>
+        <Suspense fallback={loadingFallback}>
+          <Routes>
+            <Route path="/setup-guide" element={<SetupGuide isAuthenticated={false} />} />
+            <Route
+              path="*"
+              element={
+                <Login onLogin={handleLogin} notice={logoutIncomplete ? t('login.logoutIncomplete') : undefined} />
+              }
+            />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
     );
   }
 
@@ -289,6 +300,7 @@ function AppContent() {
                 {role === 'admin' && !scoped && canAccessPage('/plugins') && (
                   <Route path="plugins" element={<Plugins />} />
                 )}
+                {Boolean(landingPath) && <Route path="setup-guide" element={<SetupGuide isAuthenticated />} />}
                 <Route path="*" element={refusedPageFallback} />
               </Route>
             </Routes>
