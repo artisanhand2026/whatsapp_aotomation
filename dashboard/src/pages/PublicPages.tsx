@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { GithubIcon } from '../components/GithubIcon';
 import { PublicLayout, PROJECT_GITHUB_URL, SOCIAL_META } from '../components/PublicLayout';
+import { PhoneShowcase } from '../components/PhoneShowcase';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { useSiteConfig } from '../config/siteConfig';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -148,14 +149,7 @@ export function HomePage({ isAuthenticated = false }: PublicPageProps) {
             </div>
           </div>
 
-          <div className="pp-spotlight-tiles" aria-hidden="true">
-            <div className="pp-float-tile pp-tile-a">
-              <img src="/openmessage-logo.svg" alt="" />
-            </div>
-            <div className="pp-float-tile pp-tile-b">
-              <Code2 size={44} strokeWidth={1.8} />
-            </div>
-          </div>
+          <PhoneShowcase />
         </section>
       </ScrollReveal>
 

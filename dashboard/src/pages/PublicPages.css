@@ -178,11 +178,11 @@
   width: 100%;
   margin-top: 1.5rem;
   display: grid;
-  grid-template-columns: 1.4fr 0.6fr;
+  grid-template-columns: 0.95fr 1.15fr;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1.65rem clamp(1.5rem, 3.5vw, 2.75rem);
-  border-radius: 26px;
+  gap: 2rem;
+  padding: 2rem clamp(1.5rem, 3.5vw, 3rem);
+  border-radius: 30px;
   background:
     radial-gradient(circle at 82% 50%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 56%),
     linear-gradient(135deg, #161616 0%, #0d0d0d 100%);

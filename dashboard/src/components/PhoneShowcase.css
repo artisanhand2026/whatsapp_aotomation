@@ -1,0 +1,441 @@
+.ps-stage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  min-height: 410px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ps-orbits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ps-halo {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(42px);
+  pointer-events: none;
+  animation: psHaloPulse 5s ease-in-out infinite;
+}
+
+/* 3D Tilted Dark Smartphone Mockup */
+.ps-phone {
+  position: relative;
+  z-index: 2;
+  width: 204px;
+  height: 368px;
+  border-radius: 34px;
+  padding: 9px;
+  background: linear-gradient(155deg, #2d2d2d 0%, #111111 45%, #262626 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 34px 72px rgba(0, 0, 0, 0.94),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 48px rgba(255, 255, 255, 0.08);
+  transform: perspective(1000px) rotateY(-10deg) rotateX(4deg);
+  animation: psPhoneFloat 5.6s ease-in-out infinite;
+}
+
+.ps-phone-notch {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62px;
+  height: 16px;
+  border-radius: 999px;
+  background: #000000;
+  z-index: 4;
+}
+
+.ps-phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  padding: 36px 13px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #171717 0%, #090909 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fafafa;
+  overflow: hidden;
+}
+
+.ps-screen-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #e5e5e5;
+}
+
+.ps-screen-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.ps-screen-pill {
+  margin-inline-start: auto;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.6rem;
+  color: #ffffff;
+}
+
+.ps-screen-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.ps-screen-logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  padding: 9px;
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(255, 255, 255, 0.14);
+}
+
+.ps-screen-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ps-screen-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ps-screen-sub {
+  font-size: 0.64rem;
+  color: #a3a3a3;
+}
+
+.ps-screen-chats {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ps-chat-row {
+  max-width: 88%;
+  padding: 6px 9px;
+  border-radius: 11px;
+  font-size: 0.63rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ps-chat-in {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e5e5e5;
+}
+
+.ps-chat-out {
+  align-self: flex-end;
+  background: #ffffff;
+  color: #050505;
+  font-weight: 700;
+}
+
+.ps-screen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.63rem;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+/* Satellite Floating Cards */
+.ps-float-card {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 108px;
+  padding: 13px 14px;
+  border-radius: 18px;
+  background: rgba(18, 18, 18, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.88),
+    0 0 22px rgba(255, 255, 255, 0.06);
+  animation: psCardFloat 4.6s ease-in-out infinite;
+}
+
+.ps-check-badge {
+  position: absolute;
+  top: -7px;
+  inset-inline-start: -7px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #050505;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.7);
+}
+
+.ps-fc-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ps-fc-label {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #f5f5f5;
+  white-space: nowrap;
+}
+
+.ps-card-tl {
+  top: 76px;
+  inset-inline-start: 18px;
+  animation-delay: -0.6s;
+}
+
+.ps-card-tr {
+  top: 66px;
+  inset-inline-end: 16px;
+  animation-delay: -2.1s;
+}
+
+/* Floating Analytics Chart Card */
+.ps-chart-card {
+  position: absolute;
+  z-index: 4;
+  bottom: 26px;
+  inset-inline-start: 14px;
+  width: 172px;
+  padding: 12px 14px 10px;
+  border-radius: 18px;
+  background: rgba(18, 18, 18, 0.94);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.92),
+    0 0 28px rgba(255, 255, 255, 0.08);
+  animation: psCardFloat 5.2s ease-in-out infinite;
+  animation-delay: -1.4s;
+}
+
+.ps-chart-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.ps-chart-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #a3a3a3;
+}
+
+.ps-chart-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.ps-eye-chip {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #050505;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.65);
+}
+
+.ps-sparkline {
+  display: block;
+  width: 100%;
+  height: 36px;
+}
+
+/* Stacked floating pill badges (right side) */
+.ps-pill-stack {
+  position: absolute;
+  z-index: 4;
+  bottom: 44px;
+  inset-inline-end: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.ps-stack-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #141414;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+  animation: psCardFloat 4.8s ease-in-out infinite;
+}
+
+.ps-sp-1 {
+  background: #ffffff;
+  color: #050505;
+  animation-delay: -0.4s;
+}
+
+.ps-sp-2 {
+  animation-delay: -1.8s;
+}
+
+.ps-sp-3 {
+  animation-delay: -3s;
+}
+
+@keyframes psPhoneFloat {
+  0%,
+  100% {
+    transform: perspective(1000px) rotateY(-10deg) rotateX(4deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(1000px) rotateY(-7deg) rotateX(3deg) translateY(-10px);
+  }
+}
+
+@keyframes psCardFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes psHaloPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 600px) {
+  .ps-stage {
+    min-height: 360px;
+    max-width: 340px;
+  }
+
+  .ps-phone {
+    width: 176px;
+    height: 320px;
+    transform: perspective(900px) rotateY(-4deg) rotateX(2deg);
+  }
+
+  .ps-float-card {
+    min-width: 88px;
+    padding: 9px 10px;
+    border-radius: 14px;
+  }
+
+  .ps-card-tl {
+    top: 38px;
+    inset-inline-start: 0;
+  }
+
+  .ps-card-tr {
+    top: 28px;
+    inset-inline-end: 0;
+  }
+
+  .ps-chart-card {
+    width: 142px;
+    bottom: 12px;
+    inset-inline-start: 0;
+    padding: 9px 10px;
+  }
+
+  .ps-pill-stack {
+    bottom: 20px;
+    inset-inline-end: 0;
+    gap: 6px;
+  }
+
+  .ps-stack-pill {
+    padding: 5px 9px;
+    font-size: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-phone,
+  .ps-float-card,
+  .ps-chart-card,
+  .ps-stack-pill,
+  .ps-halo {
+    animation: none;
+  }
+}
