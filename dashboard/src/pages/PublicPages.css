@@ -1,10 +1,17 @@
 .pp-hero {
+  width: 100%;
   text-align: center;
   padding: 2.5rem 0 3.25rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
+}
+
+.pp-hero > .sr-item {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .pp-hero-title {
@@ -83,10 +90,11 @@
 
 .pp-hero-desc {
   margin: 0;
-  font-size: 1.06rem;
+  font-size: 1.08rem;
   color: #a3a3a3;
-  max-width: 540px;
-  line-height: 1.6;
+  width: 100%;
+  max-width: 960px;
+  line-height: 1.65;
 }
 
 .pp-hero-actions {
@@ -161,11 +169,12 @@
 /* Spotlight Banner — dark monochrome scalloped card with floating app icon tiles */
 .pp-spotlight {
   position: relative;
+  width: 100%;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 1.35fr 0.65fr;
   align-items: center;
-  gap: 2rem;
-  padding: 2.75rem 3rem;
+  gap: 2.5rem;
+  padding: 3rem clamp(1.75rem, 4vw, 4rem);
   border-radius: 36px;
   background:
     radial-gradient(circle at 82% 50%, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 56%),
@@ -212,8 +221,8 @@
 .pp-spotlight-left p {
   margin: 0.55rem 0 1.45rem;
   color: #b5b5b5;
-  font-size: 0.98rem;
-  max-width: 400px;
+  font-size: 1rem;
+  max-width: 640px;
 }
 
 .pp-spotlight-btns {
@@ -336,8 +345,8 @@
 
 .pp-feature-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
 }
 
 .pp-card {
@@ -364,7 +373,8 @@
 }
 
 .pp-code-preview {
-  max-width: 780px;
+  width: 100%;
+  max-width: none;
   margin: 0 auto;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 22px;
@@ -430,9 +440,9 @@
 
 .pp-page-hero p {
   margin: 0;
-  max-width: 560px;
+  max-width: 820px;
   color: #a3a3a3;
-  font-size: 1.02rem;
+  font-size: 1.04rem;
 }
 
 .pp-two-col {
