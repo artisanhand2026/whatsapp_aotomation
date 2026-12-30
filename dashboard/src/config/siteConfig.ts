@@ -35,13 +35,13 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     twitter: '',
     youtube: '',
     linkedin: '',
-    github: '',
+    github: 'https://github.com/artisanhand2026/whatsapp_aotomation',
     whatsapp: '',
     website: '',
   },
 };
 
-const STORAGE_KEY = 'openmessage_site_config_v1';
+const STORAGE_KEY = 'openmessage_site_config_v2';
 const CHANGE_EVENT = 'openmessage:site-config-changed';
 
 function cleanUrl(value: unknown): string {
@@ -72,7 +72,7 @@ export function normalizeSiteConfig(raw: unknown): SiteConfig {
       twitter: cleanUrl(socials.twitter),
       youtube: cleanUrl(socials.youtube),
       linkedin: cleanUrl(socials.linkedin),
-      github: cleanUrl(socials.github),
+      github: cleanUrl(socials.github) || DEFAULT_SITE_CONFIG.socials.github,
       whatsapp: cleanUrl(socials.whatsapp),
       website: cleanUrl(socials.website),
     },

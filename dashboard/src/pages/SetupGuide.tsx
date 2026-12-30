@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { PublicLayout } from '../components/PublicLayout';
+import { ScrollReveal } from '../components/ScrollReveal';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { API_ORIGIN } from '../services/api';
 import { copyToClipboard } from '../utils/clipboard';
@@ -216,6 +217,7 @@ docker logs --tail 30 openwa-api | grep -i redis`;
       </nav>
 
       {/* Section 1: Requirements */}
+      <ScrollReveal delay={0}>
       <section id="requirements" className="sg-card">
         <div className="sg-section-head">
           <div className="sg-icon-badge">
@@ -310,8 +312,10 @@ docker logs --tail 30 openwa-api | grep -i redis`;
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* Section 2: Connect WhatsApp */}
+      <ScrollReveal delay={80}>
       <section id="connect-whatsapp" className="sg-card">
         <div className="sg-section-head">
           <div className="sg-icon-badge">
@@ -344,8 +348,10 @@ docker logs --tail 30 openwa-api | grep -i redis`;
           </li>
         </ol>
       </section>
+      </ScrollReveal>
 
       {/* Section 3: Access Key */}
+      <ScrollReveal delay={80}>
       <section id="access-key" className="sg-card">
         <div className="sg-section-head">
           <div className="sg-icon-badge">
@@ -432,8 +438,10 @@ docker logs --tail 30 openwa-api | grep -i redis`;
           </table>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* Section 4: External Platform API */}
+      <ScrollReveal delay={80}>
       <section id="external-platform" className="sg-card">
         <div className="sg-section-head">
           <div className="sg-icon-badge">
@@ -563,8 +571,10 @@ docker logs --tail 30 openwa-api | grep -i redis`;
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* Section 5: Redis & Caching */}
+      <ScrollReveal delay={80}>
       <section id="redis-cache" className="sg-card">
         <div className="sg-section-head">
           <div className="sg-icon-badge">
@@ -590,8 +600,10 @@ docker logs --tail 30 openwa-api | grep -i redis`;
           conflict with other projects) and caps Redis memory at <code>512m</code> (<code>256mb maxmemory</code>).
         </p>
       </section>
+      </ScrollReveal>
 
       {/* Section 6: Troubleshooting */}
+      <ScrollReveal delay={80}>
       <section id="troubleshooting" className="sg-card">
         <div className="sg-section-head">
           <div className="sg-icon-badge">
@@ -659,6 +671,7 @@ docker logs --tail 30 openwa-api | grep -i redis`;
           </table>
         </div>
       </section>
+      </ScrollReveal>
     </div>
   );
 

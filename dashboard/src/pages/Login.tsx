@@ -171,21 +171,20 @@ export function Login({ onLogin, notice }: LoginProps) {
         </div>
 
         <p className="login-help">
-          {t('login.help')}{' '}
-          <a href="https://docs.open-wa.org" target="_blank" rel="noopener noreferrer">
-            {t('login.viewDocs')}
-          </a>
+          Need help?{' '}
+          <a href="/setup-guide">View Setup Guide</a>
         </p>
       </div>
 
       <footer className="login-footer">
-        <span>{t('login.footer')}</span>
+        <span>OpenMessage &middot; Self-Hosted WhatsApp Gateway</span>
         <a
-          href="https://github.com/rmyndharis/OpenWA"
+          href="https://github.com/artisanhand2026/whatsapp_aotomation"
           target="_blank"
           rel="noopener noreferrer"
           className="github-link"
-          aria-label="GitHub"
+          aria-label="GitHub repository"
+          title="GitHub repository"
         >
           <GithubIcon size={18} />
         </a>

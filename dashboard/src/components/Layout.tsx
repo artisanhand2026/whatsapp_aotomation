@@ -14,9 +14,6 @@ import {
   Send,
   Server,
   Puzzle,
-  Sun,
-  Moon,
-  Monitor,
   Menu,
   X,
   PanelLeftClose,
@@ -28,7 +25,6 @@ import {
   BookOpen,
   SlidersHorizontal,
 } from 'lucide-react';
-import { useTheme } from '../hooks/useTheme';
 import { useRole, type UserRole } from '../hooks/useRole';
 import { languageOptions, resolveSupportedLanguage, rtlLanguages, type SupportedLanguage } from '../i18n';
 import { healthApi, infraApi } from '../services/api';
@@ -67,8 +63,6 @@ const allNavItems: Array<{
   { to: '/setup-guide', icon: BookOpen, key: 'setupGuide', adminOnly: false, fallbackLabel: 'Setup Guide' },
 ];
 
-const themeIcons = { light: Sun, dark: Moon, system: Monitor };
-
 // The phone layout switches on the query the phone styles in Layout.css sit under. A width test in script disagreed
 // with them at a fractional width: at 110% zoom the window width rounds 767.3 CSS px to 767, which the query does
 // not match, so the desktop sidebar was drawn and made inert.
@@ -77,17 +71,6 @@ const MOBILE_QUERY = '(max-width: 767px)';
 export function Layout({ onLogout, userRole }: LayoutProps) {
   const { t, i18n } = useTranslation();
   const { pathname } = useLocation();
-  const { theme, toggleTheme } = useTheme();
-  const ThemeIcon = themeIcons[theme];
-  const themeLabel = t(`theme.${theme}`);
-  // toggleTheme cycles light, dark, system. The button's name starts with the mode it shows, the words a voice user
-  // says to press it, then names the mode a click selects.
-  const themeButtonName = t('common.joinedName', {
-    first: themeLabel,
-    second: t('theme.toggleTo', {
-      value: t(`theme.${theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light'}`),
-    }),
-  });
 
   const { scoped, deniedPermissions = [] } = useRole();
   const updateCheckDenied = deniedPermissions.includes('infra:read');
@@ -372,19 +355,6 @@ export function Layout({ onLogout, userRole }: LayoutProps) {
                 ))}
               </div>
             )}
-          </div>
-          <div className="appearance-menu">
-            <button
-              className="theme-toggle-btn"
-              onClick={toggleTheme}
-              title={themeButtonName}
-              aria-label={themeButtonName}
-            >
-              <span className="appearance-button-cue" aria-hidden="true">
-                <ThemeIcon size={16} />
-              </span>
-              {!collapsed && <span>{themeLabel}</span>}
-            </button>
           </div>
           <button className="logout-btn" onClick={onLogout} title={t('common.logout')}>
             <LogOut size={20} />
