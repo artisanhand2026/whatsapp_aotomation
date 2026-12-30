@@ -59,7 +59,13 @@ const allNavItems: Array<{
   { to: '/plugins', icon: Puzzle, key: 'plugins', adminOnly: true, unscopedOnly: true },
   // Backend /audit is ADMIN-only too.
   { to: '/logs', icon: FileText, key: 'logs', adminOnly: true },
-  { to: '/site-settings', icon: SlidersHorizontal, key: 'siteSettings', adminOnly: true, fallbackLabel: 'Site Settings' },
+  {
+    to: '/site-settings',
+    icon: SlidersHorizontal,
+    key: 'siteSettings',
+    adminOnly: true,
+    fallbackLabel: 'Site Settings',
+  },
   { to: '/setup-guide', icon: BookOpen, key: 'setupGuide', adminOnly: false, fallbackLabel: 'Setup Guide' },
 ];
 

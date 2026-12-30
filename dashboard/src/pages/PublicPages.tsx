@@ -388,13 +388,7 @@ export function ContactPage({ isAuthenticated = false }: PublicPageProps) {
               {activeSocials.map(({ key, label, Icon }) => {
                 const href = config.socials[key] || (key === 'github' ? PROJECT_GITHUB_URL : '');
                 return (
-                  <a
-                    key={key}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="pp-social-card"
-                  >
+                  <a key={key} href={href} target="_blank" rel="noopener noreferrer" className="pp-social-card">
                     <div className="pp-social-card-left">
                       <Icon size={19} />
                       <span>{label}</span>

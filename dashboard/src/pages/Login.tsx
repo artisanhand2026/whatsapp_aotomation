@@ -171,8 +171,7 @@ export function Login({ onLogin, notice }: LoginProps) {
         </div>
 
         <p className="login-help">
-          Need help?{' '}
-          <a href="/setup-guide">View Setup Guide</a>
+          Need help? <a href="/setup-guide">View Setup Guide</a>
         </p>
       </div>
 
