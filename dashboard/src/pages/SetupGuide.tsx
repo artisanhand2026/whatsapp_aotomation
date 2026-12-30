@@ -179,14 +179,14 @@ export default async function handler(req, res) {
   return res.status(response.status).json(await response.json());
 }`;
 
-  const redisSnippet = `# Add these lines to /opt/openwa/.env on your server (use a strong random password)
+  const redisSnippet = `# Add these lines to your server's .env file (use a strong random password)
 REDIS_ENABLED=true
 CACHE_ENABLED=true
 REDIS_HOST=redis
 REDIS_PASSWORD=<strong-random-password>
 
-# Start OpenWA's isolated Redis container (no conflict with host port 6379)
-cd /opt/openwa
+# Start the isolated Redis container (no conflict with host port 6379)
+cd /path/to/your-gateway
 docker compose --profile redis up -d --no-build
 
 # Verify Redis is running and connected
@@ -329,8 +329,8 @@ docker logs --tail 30 openwa-api | grep -i redis`;
 
         <ol className="sg-steps">
           <li>
-            <strong>Sign in to the dashboard:</strong> Enter your generated admin key (<code>owa_k1_...</code>, stored
-            on your server at <code>/app/data/.api-key</code> or local <code>data/.api-key</code>).
+            <strong>Sign in to the dashboard:</strong> Enter the private admin API key generated on your server. (Never
+            share or commit your server key to GitHub or frontend code.)
           </li>
           <li>
             <strong>Create a session:</strong> Open{' '}
@@ -590,7 +590,7 @@ docker logs --tail 30 openwa-api | grep -i redis`;
 
         <CodeBlock
           id="redis"
-          label="VPS Commands (/opt/openwa)"
+          label="Server Commands"
           code={redisSnippet}
           copiedId={copiedId}
           onCopy={handleCopy}
@@ -638,8 +638,8 @@ docker logs --tail 30 openwa-api | grep -i redis`;
                   <code>401 Unauthorized</code> / Invalid API key
                 </td>
                 <td>
-                  Use OpenWA&apos;s generated <code>owa_k1_...</code> key (from <code>/app/data/.api-key</code>), not a
-                  Google or third-party API key.
+                  Use the private admin or scoped access key generated on your server, not a Google or third-party API
+                  key.
                 </td>
               </tr>
               <tr>

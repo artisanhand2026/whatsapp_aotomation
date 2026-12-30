@@ -1,11 +1,11 @@
 .pp-hero {
   width: 100%;
   text-align: center;
-  padding: 1.5rem 0 2.25rem;
+  padding: 3.1rem 0 3.9rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.15rem;
+  gap: 1.45rem;
 }
 
 .pp-hero > .sr-item {
@@ -170,6 +170,7 @@
 .pp-spotlight {
   position: relative;
   width: 100%;
+  margin-top: 1.5rem;
   display: grid;
   grid-template-columns: 1.4fr 0.6fr;
   align-items: center;
